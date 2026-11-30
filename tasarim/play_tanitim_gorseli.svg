@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 500" width="1024" height="500"><rect width="1024" height="500" rx="0" fill="#F7F4EE"/><g transform="translate(60 40) scale(0.4)">
+<g>
+ <rect x="232" y="640" width="270" height="230" rx="48" fill="#5E9E8F"/>
+ <rect x="522" y="640" width="270" height="230" rx="48" fill="#6F8FC4"/>
+ <rect x="377" y="390" width="270" height="230" rx="48" fill="#E2B65C"/>
+ <path d="M512 382 C430 330 377 284 377 228 C377 186 410 156 450 156 C478 156 500 172 512 194 C524 172 546 156 574 156 C614 156 647 186 647 228 C647 284 594 330 512 382 Z" fill="#D77A6F"/>
+</g></g><text x="470" y="215" font-family="Nunito, sans-serif" font-weight="900" font-size="54" fill="#2F6F68">Hadi Gel</text><text x="470" y="285" font-family="Nunito, sans-serif" font-weight="900" font-size="54" fill="#2F6F68">Birlikte Oynayalım</text><text x="470" y="345" font-family="Nunito, sans-serif" font-weight="700" font-size="24" fill="#4A5A58">Özel eğitimde oyun: aileler ve öğretmenler için</text></svg>

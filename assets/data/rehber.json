@@ -1,0 +1,42 @@
+[
+ {"baslik": "Sevgili Aileler", "ikon": "mail", "metin": ["Çocuklar oynayarak öğrenir. Bu oyunlar, çocuğunuzla birlikte keyifli ve verimli zaman geçirmenize yardımcı olmak amacıyla hazırlanmıştır.", "Oyunlar için evdeki eşyalar yeterlidir. Her oyun 5–10 dakika sürmektedir. Oyunu aile bireyleriyle veya yakın çevrenizdeki kişilerle oynayabilirsiniz."]},
+ {"baslik": "Evde Oyun Oynarken Nelere Dikkat Etmeliyiz?", "ikon": "home", "maddeler": [
+  {"baslik": "Kısa tutun", "metin": "Birkaç dakikalık keyifli bir oyun, uzun ve yorucu bir oyundan daha verimli olabilir. Gerektiğinde ara verin. Süreyi çocuğun dikkat süresine göre yavaş yavaş uzatın."},
+  {"baslik": "Çocuğunuzu takip edin", "metin": "Onun ilgisini çeken oyuncakları ve konuları kullanın."},
+  {"baslik": "Her çabasını takdir edin", "metin": "Doğru yapamasa bile çabasını görün: “Ne güzel denedin!” Neyi beğendiğinizi açıkça söyleyerek övün."},
+  {"baslik": "Zorlamayın", "metin": "Oyuna katılmak istemediği gün oyunu sonlandırın, başka bir gün tekrar deneyin."},
+  {"baslik": "Keyifle bitirin", "metin": "Oyunu çocuğunuz hâlâ eğlenirken bitirin; bir dahaki sefere hevesle katılmasına yardımcı olabilir. Sürekli yönerge vermek oyunun keyfini bozabilir."},
+  {"baslik": "Gelişim özelliklerini dikkate alın", "metin": "Oyunu çocuğunuzun yaşı, gelişim özellikleri ve ilgi alanlarını birlikte düşünerek seçin."},
+  {"baslik": "Dikkat dağıtıcıları kaldırın", "metin": "Televizyon, tablet, telefonu oyun oynarken kapatın."}]},
+ {"baslik": "Doğada Oyun Oynarken", "ikon": "park", "metin": [
+  "Rutinlerine bağlı olan çocuklar için aynı park veya bahçede oynamak çocuğunuzu rahatlatabilir. Başlangıçta aynı yeri seçebilirsiniz. Çocuğunuz rahatladıkça yeni yerler keşfedebilirsiniz.",
+  "Çocuğunuzun ilgisine göre gezi süresini ayarlayabilirsiniz.",
+  "Toprağa, yaprağa dokunmak istemeyen çocuğu zorlamanıza gerek olmayabilir. Eldiven ya da küçük bir kürekle rahat etmesini sağlayabilirsiniz.",
+  "Çocuğunuz sözel iletişim kurmuyorsa göstermesi, nesneyi getirmesi ya da nesneye bakması yeterli olabilir.",
+  "Doğaya zarar vermemek için oyun sırasında yere düşmüş yaprakları, taşları kullanabilirsiniz. Çocuğunuzun doğadaki nesneleri ağzına almamasına dikkat ediniz."]},
+ {"baslik": "Çocuğunuza Göre İpuçları", "ikon": "tips", "maddeler": [
+  {"baslik": "Gürültüden, kalabalıktan ya da değişiklikten rahatsız oluyorsa", "metin": "Sessiz bir köşede, yumuşak ve sessiz oyuncaklarla oynayın. Oyunun adımlarını resimlerle gösterin; önce siz yapın, sonra o yapsın. Bir şey istemesi için fırsat yaratın: Oyuncağın bir parçasını verip diğerini istemesi için 2–5 saniye bekleyin. Hep aynı oyunu istiyorsa oyunu küçük değişikliklerle yavaş yavaş çeşitlendirin."},
+  {"baslik": "Yeni becerileri yavaş öğreniyorsa", "metin": "Oyunu küçük adımlara bölün; her seferinde tek bir şey söyleyin. Aynı oyunu birkaç gün tekrar edin, sonra biraz değiştirin. Resim yerine gerçek nesneler kullanın; gerekirse kuralları azaltın. Başardığında biraz daha zor bir oyuna geçin."},
+  {"baslik": "İşitme cihazı ya da implant kullanıyorsa", "metin": "Cihaz oyun sırasında da takılı olsun, çıkarırsa ilgisini başka yöne çekip tekrar takın. Yüzünüzü görebileceği şekilde karşısına oturun; önce dikkatini çekin, sonra konuşun. Oyunda yaptığınız her şeyin adını söyleyin ya da işaretini gösterin."},
+  {"baslik": "Bazı sesleri söylemekte zorlanıyorsa", "metin": "Düzeltmeyin, tekrar ettirmeyin; doğrusunu doğal biçimde söyleyin. “Tapıyı aç” derse: “Tamam, kapıyı açıyorum.” deyin. Nasıl söylediğine değil, ne söylediğine cevap verin. Yanlış söyleyişine gülmeyin, onu taklit etmeyin. Anlamadığınızda “Göster.” deyin, sözcükleri yavaş ve net söyleyin."},
+  {"baslik": "Dikkati çabuk dağılıyorsa", "metin": "Oyunu kısa parçalara bölün, aralarda kısa molalar verin. Masada yalnızca o oyunun malzemeleri olsun. Ses oyunları ve resimli kart oyunları gibi kısa, hareketli oyunlar seçin."}]},
+ {"baslik": "Ne Kadar Yardım Edeyim?", "ikon": "help", "maddeler": [
+  {"baslik": "Bekleyin", "metin": "Biraz zaman verin. İçinizden 10’a kadar sayın."},
+  {"baslik": "Gösterin", "metin": "Önce siz yapın, o izlesin."},
+  {"baslik": "Söyleyin", "metin": "Kısa söyleyin. Örneğin “Buraya bak.”"},
+  {"baslik": "İşaret edin", "metin": "Parmağınızla ya da bir resimle gösterin."},
+  {"baslik": "Kolaylaştırın", "metin": "İşi küçültün: az parça, büyük kaşık."},
+  {"baslik": "Hazırlayın", "metin": "Eşyaları sırayla önüne koyun."},
+  {"baslik": "El ele yapın", "metin": "Elini tutun, birlikte yapın."},
+  {"baslik": "Siz yapın", "metin": "Siz yapın, ne yaptığınızı anlatın."}],
+  "metin": ["Yardım ederken en az destekten başlayın: bekleme, model olma, kısa yönerge verme, işaret etme, işi kolaylaştırma, materyali hazırlama ve gerektiğinde birlikte yapma. Mümkün olduğunda son adımı çocuğa bırakın.", "Çocuğun istemediği doku, koku, ses veya hareketlerde ısrarcı olmayın. Alternatif materyal veya katılım yolu sunun.", "Küçük parçalar, su, gıda, toz oluşturan malzemeler ve hareket gerektiren oyunlarda yetişkin gözetimi sağlayın. Keskin araçlar kullanmayın; oyun materyallerini her kullanımdan önce kontrol edin.", "“Yerden Yüksek” oyununda dengesiz taş, kütük veya yüksek yerlere çıkma yerine sabit, alçak ve kaymaz hedef alanlar seçin.", "“Yaprağın Yolculuğu” oyununda nefes üfleme çocuğa uygun değilse alternatif hareket yolu kullanın. Nefes, yutma veya solunumla ilgili güçlüklerde üflemeyi zorlamayın."]},
+ {"baslik": "Kendin Yap Oyuncaklar", "ikon": "build", "oyuncaklar": [
+  {"ad": "Top", "malzeme": "Kâğıt ya da kumaş, bant ya da küçük bir torba, pirinç, çorap", "yapilis": "Kâğıdı buruşturup bantla sarın ya da torbaya pirinç doldurup ağzını bağlayın sonra çorabın içine koyup ağzını bağlayın.", "oyun": "Karşılıklı yuvarlayın, atın ya da bir kutuya atmaya çalışın."},
+  {"ad": "Çıngırak", "malzeme": "Küçük pet şişe, pirinç ya da nohut, bant", "yapilis": "Şişeye bir avuç pirinç koyun, kapağı kapatıp bantla sıkıca sarın.", "oyun": "Sallayın, sesi dinleyin; şarkıya eşlik edin."},
+  {"ad": "Şekil Kutusu", "malzeme": "Kapaklı ayakkabı kutusu, makas, kapak, küçük kutu gibi nesneler", "yapilis": "Kapağa daire ve kare delikler açın, keskin kenarları bantla kapatın.", "oyun": "Nesneleri doğru delikten atın. Zorlanırsa delik sayısını bire indirin."},
+  {"ad": "Bloklar", "malzeme": "Boş gıda ve kibrit kutuları, bant", "yapilis": "Kutuların ağzını bantla kapatın; isterseniz renkli kâğıtla kaplayın.", "oyun": "Üst üste dizin, kule yapın, yıkın, tekrar yapın."},
+  {"ad": "Yapboz", "malzeme": "Dergiden alınmış ya da çizilmiş bir resim, kalın karton, yapıştırıcı", "yapilis": "Resmi kartona yapıştırın, kuruyunca 3–4 büyük parçaya kesin.", "oyun": "Parçaları birleştirin. Kolay gelirse parça sayısını artırın."},
+  {"ad": "Lobut", "malzeme": "4–6 boş pet şişe, bir top", "yapilis": "Şişelerin içine biraz su ya da kum koyup kapaklarını bantlayın.", "oyun": "Şişeleri dizin, topla devirin. Hedefi önce yakına koyun."},
+  {"ad": "Tünel", "malzeme": "Büyük bir karton kutu ya da bir masa ve örtü", "yapilis": "Kutunun iki ucunu açın ya da masanın üzerine yere kadar uzanan bir örtü serin.", "oyun": "İçinden emekleyerek geçin, içine saklanın, “Cee!” oynayın."}],
+  "metin": ["Güvenlik: Çocuğunuz eşyaları ağzına götürüyorsa 3 cm’den küçük parça kullanmayın. Kapakları bantla sıkıca kapatın, keskin kenar bırakmayın. Oyuncakları düzenli kontrol edin; yırtılan, açılanı yenileyin."]}
+]
