@@ -34,11 +34,14 @@ class _SayacState extends State<_Sayac> {
 
   void _baslat() {
     _zamanlayici?.cancel();
+    final bitis = DateTime.now().add(Duration(minutes: _dakika));
     setState(() => _kalan = _dakika * 60);
-    _zamanlayici = Timer.periodic(const Duration(seconds: 1), (z) {
-      setState(() => _kalan--);
+    _zamanlayici = Timer.periodic(const Duration(milliseconds: 500), (z) {
+      final kalan = (bitis.difference(DateTime.now()).inMilliseconds / 1000).ceil().clamp(0, _dakika * 60);
+      if (kalan != _kalan) setState(() => _kalan = kalan);
       if (_kalan <= 0) {
         z.cancel();
+        setState(() {});
         HapticFeedback.mediumImpact();
       }
     });
