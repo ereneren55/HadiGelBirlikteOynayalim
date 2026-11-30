@@ -80,8 +80,9 @@ class HakkindaEkrani extends StatelessWidget {
                             title: const Text('Oyun kitabı'),
                             subtitle: Text(durum.kitap?.ad ?? 'Seçilmedi'),
                             trailing: const Icon(Icons.chevron_right_rounded),
-                            onTap: () => Navigator.of(context)
-                                .push(MaterialPageRoute<void>(builder: (_) => const RolSecimEkrani(ilkAcilis: false))),
+                            onTap: () =>
+                                Navigator.of(context)
+                                    .push(MaterialPageRoute<void>(builder: (_) => const RolSecimEkrani())),
                           ),
                           SwitchListTile(
                             secondary: const Icon(Icons.text_increase_rounded),

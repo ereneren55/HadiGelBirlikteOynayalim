@@ -4,7 +4,7 @@
 
 - 58 oyun: “Özel Eğitimde Oyun” Aileler İçin (28) ve Öğretmenler İçin (30) kitapları
 - Her oyunda 6 destek alanına (görme, işitme, bedensel, otizm, DEHB, zihinsel) göre materyal ve uygulama uyarlamaları
-- Çocuğa Göster (Şimdi–Sonra adım kartları), Sesli Oku, sessiz görsel sayaç
+- Adım Adım Oyna (Şimdi–Sonra adım kartları), Sesli Oku, sessiz görsel sayaç
 - Büyük yazı, yüksek kontrast, hareketleri azaltma; hesap, reklam ve internet gerektirmez
 
 ## Geliştirme

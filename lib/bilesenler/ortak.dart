@@ -110,6 +110,41 @@ class FavoriDugmesi extends StatelessWidget {
   }
 }
 
+/// Seçili destek alanlarının küçük simgeleri.
+class UyarlamaSimgeleri extends StatelessWidget {
+  const UyarlamaSimgeleri({super.key, required this.alanlar});
+
+  final Set<DestekAlani> alanlar;
+
+  @override
+  Widget build(BuildContext context) {
+    final secili = [
+      for (final a in DestekAlani.values)
+        if (alanlar.contains(a)) a,
+    ];
+    return Semantics(
+      label: '${secili.map((a) => a.ad).join(', ')} uyarlaması var',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface.withValues(alpha: .94),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final a in secili)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: Icon(a.ikon, size: 22, color: a.renk),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class OyunKarti extends StatelessWidget {
   const OyunKarti({super.key, required this.oyun, required this.kaynak});
 
@@ -135,6 +170,8 @@ class OyunKarti extends StatelessWidget {
                     child: OyunGorseli(yol: oyun.kapak, tamami: true),
                   ),
                   Positioned(top: 8, right: 8, child: FavoriDugmesi(oyun: oyun, kaplama: true)),
+                  if (UygulamaKapsami.izle(context).destekAlanlari case final alanlar when alanlar.isNotEmpty)
+                    Positioned(left: 8, bottom: 8, child: UyarlamaSimgeleri(alanlar: alanlar)),
                 ],
               ),
             ),
