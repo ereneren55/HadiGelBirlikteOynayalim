@@ -90,10 +90,7 @@ class _KesfetEkraniState extends State<KesfetEkrani> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      durum.kitap == Kitap.ogretmen ? 'Öğrencimin ihtiyacı' : 'Çocuğumun ihtiyacı',
-                      style: t.textTheme.titleMedium,
-                    ),
+                    Text('Uyarlama seç', style: t.textTheme.titleMedium),
                     const SizedBox(height: 8),
                     const DestekAlaniSecici(),
                   ],

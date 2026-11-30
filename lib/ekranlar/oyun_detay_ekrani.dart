@@ -39,7 +39,7 @@ class _OyunDetayEkraniState extends State<OyunDetayEkrani> {
     super.dispose();
   }
 
-  String _okunacakMetin(Oyun o, DestekAlani? alan) {
+  String _okunacakMetin(Oyun o, Set<DestekAlani> alanlar) {
     final aile = o.kitap == Kitap.aile;
     final b = StringBuffer('${o.ad}. ')
       ..write('${aile ? 'Neye yardım eder' : 'Amaç'}: ${o.amac}. ')
@@ -49,9 +49,11 @@ class _OyunDetayEkraniState extends State<OyunDetayEkrani> {
     if (o.zorlastir != null) b.write('Zorlaştırın: ${o.zorlastir} ');
     if (o.oneriler.isNotEmpty) b.write('Uygulama önerileri: ${o.oneriler.join(' ')} ');
     if (o.dikkat != null) b.write('Dikkat: ${o.dikkat} ');
-    final u = alan == null ? null : o.uyarlamalar[alan];
-    if (alan != null && u != null) {
-      b.write('${alan.ad} için uyarlama. Materyal: ${u.materyal} Uygulama: ${u.uygulama}');
+    for (final a in DestekAlani.values) {
+      if (!alanlar.contains(a)) continue;
+      if (o.uyarlamalar[a] case final u?) {
+        b.write('${a.ad} için uyarlama. Materyal: ${u.materyal} Uygulama: ${u.uygulama} ');
+      }
     }
     return b.toString();
   }
@@ -61,7 +63,7 @@ class _OyunDetayEkraniState extends State<OyunDetayEkrani> {
     final oyun = widget.oyun;
     final t = Theme.of(context);
     final durum = UygulamaKapsami.izle(context);
-    final alan = durum.destekAlani;
+    final alanlar = durum.destekAlanlari;
     final aile = oyun.kitap == Kitap.aile;
     final genislik = MediaQuery.sizeOf(context).width;
     final dugmeStili = IconButton.styleFrom(
@@ -120,7 +122,7 @@ class _OyunDetayEkraniState extends State<OyunDetayEkrani> {
                     MaterialPageRoute<void>(builder: (_) => CocugaGosterEkrani(oyun: oyun), fullscreenDialog: true),
                   ),
                   icon: const Icon(Icons.slideshow_rounded),
-                  label: const Text('Çocuğa Göster'),
+                  label: const Text('Adım Adım Oyna'),
                 ),
                 const SizedBox(height: 10),
                 Row(
@@ -130,7 +132,7 @@ class _OyunDetayEkraniState extends State<OyunDetayEkrani> {
                         listenable: _okuyucu,
                         builder: (context, _) => OutlinedButton.icon(
                           onPressed: () =>
-                              _okuyucu.okuyor ? _okuyucu.durdur() : _okuyucu.oku(_okunacakMetin(oyun, alan)),
+                              _okuyucu.okuyor ? _okuyucu.durdur() : _okuyucu.oku(_okunacakMetin(oyun, alanlar)),
                           icon: Icon(_okuyucu.okuyor ? Icons.stop_rounded : Icons.volume_up_rounded),
                           label: Text(_okuyucu.okuyor ? 'Durdur' : 'Sesli Oku'),
                         ),
@@ -146,10 +148,11 @@ class _OyunDetayEkraniState extends State<OyunDetayEkrani> {
                     ),
                   ],
                 ),
-                if (alan != null && oyun.uyarlamalar[alan] != null) ...[
-                  const SizedBox(height: 24),
-                  _UyarlamaKarti(alan: alan, uyarlama: oyun.uyarlamalar[alan]!, vurgulu: true),
-                ],
+                for (final a in DestekAlani.values)
+                  if (alanlar.contains(a) && oyun.uyarlamalar[a] != null) ...[
+                    const SizedBox(height: 16),
+                    _UyarlamaKarti(alan: a, uyarlama: oyun.uyarlamalar[a]!, vurgulu: true),
+                  ],
                 _Bolum(ikon: Icons.flag_rounded, baslik: aile ? 'Neye Yardım Eder?' : 'Amaç', metin: oyun.amac),
                 _Bolum(
                   ikon: Icons.inventory_2_rounded,
@@ -170,25 +173,33 @@ class _OyunDetayEkraniState extends State<OyunDetayEkrani> {
                 if (oyun.dikkat case final d?)
                   _Bolum(ikon: Icons.warning_amber_rounded, baslik: 'Dikkat', metin: d, renk: Renkler.kirmizi),
                 const SizedBox(height: 28),
-                Semantics(
-                  header: true,
-                  child: Text(
-                    alan == null ? 'Destek Alanına Göre Uyarlamalar' : 'Diğer Destek Alanları',
-                    style: t.textTheme.titleLarge,
+                if (alanlar.isEmpty) ...[
+                  Semantics(
+                    header: true,
+                    child: Text('Destek Alanına Göre Uyarlamalar', style: t.textTheme.titleLarge),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Başlığa dokunarak materyal ve uygulama uyarlamalarını açın.',
-                  style: t.textTheme.bodyMedium?.copyWith(color: t.colorScheme.onSurfaceVariant),
-                ),
-                const SizedBox(height: 12),
-                for (final a in DestekAlani.values)
-                  if (a != alan && oyun.uyarlamalar[a] != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _UyarlamaKarti(alan: a, uyarlama: oyun.uyarlamalar[a]!),
+                  for (final a in DestekAlani.values)
+                    if (oyun.uyarlamalar[a] != null) ...[
+                      const SizedBox(height: 12),
+                      _UyarlamaKarti(alan: a, uyarlama: oyun.uyarlamalar[a]!, vurgulu: true),
+                    ],
+                ] else
+                  Card(
+                    child: ExpansionTile(
+                      shape: const Border(),
+                      leading: const Icon(Icons.diversity_1_rounded),
+                      title: Text('Diğer destek alanları', style: t.textTheme.titleMedium),
+                      childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                      children: [
+                        for (final a in DestekAlani.values)
+                          if (!alanlar.contains(a) && oyun.uyarlamalar[a] != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: _UyarlamaKarti(alan: a, uyarlama: oyun.uyarlamalar[a]!),
+                            ),
+                      ],
                     ),
+                  ),
                 const SizedBox(height: 12),
                 Text(
                   'Kaynak: Özel Eğitimde Oyun – ${aile ? 'Aileler' : 'Öğretmenler'} İçin Oyun Kitabı, s. ${oyun.sayfa}',
@@ -290,7 +301,6 @@ class _UyarlamaKarti extends StatelessWidget {
             ListTile(
               leading: ikon,
               title: Text(alan.ad, style: t.textTheme.titleMedium),
-              subtitle: const Text('Seçtiğiniz destek alanı için uyarlama'),
             ),
             ...icerik,
           ],

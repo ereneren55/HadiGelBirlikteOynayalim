@@ -12,7 +12,7 @@ Future<void> filtrePaneliniAc(BuildContext context) {
   );
 }
 
-/// Destek alanını seçmek için büyük, ikonlu çipler.
+/// Destek alanlarını seçmek için büyük, ikonlu çipler; birden çok alan seçilebilir.
 class DestekAlaniSecici extends StatelessWidget {
   const DestekAlaniSecici({super.key});
 
@@ -23,18 +23,19 @@ class DestekAlaniSecici extends StatelessWidget {
       spacing: 8,
       runSpacing: 8,
       children: [
-        ChoiceChip(
-          label: const Text('Hepsini göster'),
-          selected: durum.destekAlani == null,
-          onSelected: (_) => durum.destekAlaniSec(null),
+        FilterChip(
+          label: const Text('Tüm uyarlamalar'),
+          selected: durum.destekAlanlari.isEmpty,
+          onSelected: (_) => durum.tumUyarlamalariSec(),
         ),
         for (final a in DestekAlani.values)
-          ChoiceChip(
+          FilterChip(
             avatar: Icon(a.ikon, size: 20),
+            showCheckmark: false,
             label: Text(a.kisaAd),
             tooltip: a.ad,
-            selected: durum.destekAlani == a,
-            onSelected: (_) => durum.destekAlaniSec(durum.destekAlani == a ? null : a),
+            selected: durum.destekAlanlari.contains(a),
+            onSelected: (_) => durum.destekAlaniDegistir(a),
           ),
       ],
     );
@@ -68,10 +69,7 @@ class _FiltrePaneli extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text('Filtreler', style: t.textTheme.headlineSmall),
-          baslik(
-            durum.kitap == Kitap.ogretmen ? 'Öğrencimin ihtiyacı' : 'Çocuğumun ihtiyacı',
-            'Seçtiğiniz alanın uyarlamaları oyun sayfasında öne çıkar.',
-          ),
+          baslik('Uyarlama seç', 'Birden çok alan seçebilirsiniz.'),
           const DestekAlaniSecici(),
           baslik(durum.kitap == Kitap.ogretmen ? 'Gelişim alanı' : 'Oyun grubu'),
           Wrap(

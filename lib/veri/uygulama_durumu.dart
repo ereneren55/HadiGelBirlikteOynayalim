@@ -11,7 +11,8 @@ class UygulamaDurumu extends ChangeNotifier {
   UygulamaDurumu._(this.tumOyunlar, this.rehber, this._tercihler, Map<String, Object?> d) {
     _favoriler.addAll(((d['favoriler'] as List<String>?) ?? const []).where((id) => tumOyunlar.any((o) => o.id == id)));
     _kitap = Kitap.kodla(d['kitap'] as String?);
-    destekAlani = DestekAlani.kodla(d['destek_alani'] as String?);
+    final alanlar = (d['destek_alanlari'] as List<String>?) ?? [?d['destek_alani'] as String?];
+    destekAlanlari = {for (final k in alanlar) ?DestekAlani.kodla(k)};
     _buyukYazi = d['buyuk_yazi'] as bool? ?? false;
     _yuksekKontrast = d['yuksek_kontrast'] as bool? ?? false;
     _hareketiAzalt = d['hareketi_azalt'] as bool? ?? false;
@@ -26,6 +27,7 @@ class UygulamaDurumu extends ChangeNotifier {
     try {
       d['favoriler'] = await t.getStringList('favoriler');
       d['kitap'] = await t.getString('kitap');
+      d['destek_alanlari'] = await t.getStringList('destek_alanlari');
       d['destek_alani'] = await t.getString('destek_alani');
       for (final a in ['buyuk_yazi', 'yuksek_kontrast', 'hareketi_azalt']) {
         d[a] = await t.getBool(a);
@@ -41,8 +43,8 @@ class UygulamaDurumu extends ChangeNotifier {
   Kitap? _kitap;
   late bool _buyukYazi, _yuksekKontrast, _hareketiAzalt;
 
-  /// Seçili destek alanı: oyun sayfasında bu alanın uyarlaması öne çıkar.
-  DestekAlani? destekAlani;
+  /// Seçili destek alanları; boşsa tüm uyarlamalar gösterilir.
+  Set<DestekAlani> destekAlanlari = {};
   String? kategori;
   String _arama = '';
 
@@ -66,14 +68,23 @@ class UygulamaDurumu extends ChangeNotifier {
     await _tercihler.setString('kitap', k.kod);
   }
 
-  Future<void> destekAlaniSec(DestekAlani? a) async {
-    destekAlani = a;
+  Future<void> destekAlaniDegistir(DestekAlani a) async {
+    if (!destekAlanlari.remove(a)) destekAlanlari.add(a);
+    await _destekAlanlariniKaydet();
+  }
+
+  Future<void> tumUyarlamalariSec() async {
+    destekAlanlari.clear();
+    await _destekAlanlariniKaydet();
+  }
+
+  Future<void> _destekAlanlariniKaydet() async {
     notifyListeners();
-    if (a == null) {
-      await _tercihler.remove('destek_alani');
-    } else {
-      await _tercihler.setString('destek_alani', a.kod);
-    }
+    await _tercihler.setStringList('destek_alanlari', [
+      for (final a in DestekAlani.values)
+        if (destekAlanlari.contains(a)) a.kod,
+    ]);
+    await _tercihler.remove('destek_alani');
   }
 
   void kategoriSec(String? k) {
