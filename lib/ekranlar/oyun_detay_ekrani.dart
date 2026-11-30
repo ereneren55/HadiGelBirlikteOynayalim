@@ -47,6 +47,8 @@ class _OyunDetayEkraniState extends State<OyunDetayEkrani> {
       ..write('Nasıl oynanır: ${o.oynanis} ');
     if (o.kolaylastir != null) b.write('Kolaylaştırın: ${o.kolaylastir} ');
     if (o.zorlastir != null) b.write('Zorlaştırın: ${o.zorlastir} ');
+    if (o.oneriler.isNotEmpty) b.write('Uygulama önerileri: ${o.oneriler.join(' ')} ');
+    if (o.dikkat != null) b.write('Dikkat: ${o.dikkat} ');
     final u = alan == null ? null : o.uyarlamalar[alan];
     if (alan != null && u != null) {
       b.write('${alan.ad} için uyarlama. Materyal: ${u.materyal} Uygulama: ${u.uygulama}');
