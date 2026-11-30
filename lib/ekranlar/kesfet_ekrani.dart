@@ -175,15 +175,38 @@ class _Baslik extends StatelessWidget {
               children: [
                 Semantics(header: true, child: const Text('Hadi Gel\nBirlikte Oynayalım', style: baslikStili)),
                 const SizedBox(height: 6),
-                Text(
-                  kitap == Kitap.ogretmen ? 'Öğretmenler için oyunlar' : 'Aileler için oyunlar',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: .92),
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
+                const SizedBox(height: 4),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: SegmentedButton<Kitap>(
+                    showSelectedIcon: false,
+                    style: SegmentedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      selectedForegroundColor: const Color(0xFF1F4D48),
+                      selectedBackgroundColor: Colors.white,
+                      side: const BorderSide(color: Colors.white70),
+                      textStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                    ),
+                    segments: const [
+                      ButtonSegment(
+                        value: Kitap.aile,
+                        icon: Icon(Icons.family_restroom_rounded),
+                        label: Text('Aile'),
+                        tooltip: 'Aileler için oyunlar',
+                      ),
+                      ButtonSegment(
+                        value: Kitap.ogretmen,
+                        icon: Icon(Icons.school_rounded),
+                        label: Text('Öğretmen'),
+                        tooltip: 'Öğretmenler için oyunlar',
+                      ),
+                    ],
+                    selected: {kitap ?? Kitap.aile},
+                    onSelectionChanged: (s) => UygulamaKapsami.oku(context).kitapSec(s.first),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 14),
                 FilledButton.icon(
                   style: FilledButton.styleFrom(
                     backgroundColor: const Color(0xFFF3E3B5),

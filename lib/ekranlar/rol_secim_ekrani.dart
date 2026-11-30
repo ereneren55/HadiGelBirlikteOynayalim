@@ -2,20 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../veri/oyun.dart';
 import '../veri/uygulama_durumu.dart';
-import 'ana_kabuk.dart';
 
-/// İlk açılışta (ve Hakkında'dan) kullanıcının aile mi öğretmen mi olduğunu sorar.
+/// Hakkında'dan açılan oyun kitabı seçimi; ilk açılışta aynı kartlar açılış ekranında gösterilir.
 class RolSecimEkrani extends StatelessWidget {
-  const RolSecimEkrani({super.key, this.ilkAcilis = true});
-
-  final bool ilkAcilis;
+  const RolSecimEkrani({super.key});
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final durum = UygulamaKapsami.izle(context);
     return Scaffold(
-      appBar: ilkAcilis ? null : AppBar(title: const Text('Oyun kitabını değiştir')),
+      appBar: AppBar(title: const Text('Oyun kitabını değiştir')),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -24,27 +21,20 @@ class RolSecimEkrani extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               shrinkWrap: true,
               children: [
-                Text('Hoş geldiniz', style: t.textTheme.headlineMedium, textAlign: TextAlign.center),
-                const SizedBox(height: 8),
                 Text(
-                  'Size uygun oyunları gösterebilmemiz için seçin. Daha sonra Hakkında sayfasından değiştirebilirsiniz.',
+                  'Size uygun oyunları gösterebilmemiz için seçin.',
                   style: t.textTheme.bodyLarge,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 28),
                 for (final k in Kitap.values) ...[
-                  _SecimKarti(
+                  SecimKarti(
                     kitap: k,
                     secili: durum.kitap == k,
                     onTap: () async {
                       await durum.kitapSec(k);
                       if (!context.mounted) return;
-                      if (ilkAcilis) {
-                        Navigator.of(context)
-                            .pushReplacement(MaterialPageRoute<void>(builder: (_) => const AnaKabuk()));
-                      } else {
-                        Navigator.of(context).pop();
-                      }
+                      Navigator.of(context).pop();
                     },
                   ),
                   const SizedBox(height: 16),
@@ -58,8 +48,8 @@ class RolSecimEkrani extends StatelessWidget {
   }
 }
 
-class _SecimKarti extends StatelessWidget {
-  const _SecimKarti({required this.kitap, required this.secili, required this.onTap});
+class SecimKarti extends StatelessWidget {
+  const SecimKarti({super.key, required this.kitap, required this.secili, required this.onTap});
 
   final Kitap kitap;
   final bool secili;

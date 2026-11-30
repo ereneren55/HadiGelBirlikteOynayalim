@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 
 import '../bilesenler/blok_kulesi.dart';
 import '../paylas.dart';
+import '../veri/oyun.dart';
 import '../veri/uygulama_durumu.dart';
 import 'ana_kabuk.dart';
-import 'rol_secim_ekrani.dart';
+import 'rol_secim_ekrani.dart' show SecimKarti;
 
 /// Sessiz ve sakin açılış: okul logosu, birlikte kurulan blok kulesi, uygulama adı ve
 /// Maarifin Kalbinde Oyun logosu. Ani hareket, yanıp sönme ve ses yoktur; dokununca geçilir.
+/// İlk açılışta animasyon yerine Aileyim / Öğretmenim seçimi gösterilir.
 class AcilisEkrani extends StatefulWidget {
   const AcilisEkrani({super.key});
 
@@ -21,12 +23,16 @@ class _AcilisEkraniState extends State<AcilisEkrani> with SingleTickerProviderSt
   late final _kontrol = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
   Timer? _bekleme;
   bool _gecildi = false;
+  bool? _ilkAcilis;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _ilkAcilis ??= UygulamaKapsami.oku(context).kitap == null;
     if (_kontrol.isAnimating || _kontrol.isCompleted) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (_ilkAcilis!) {
+      _kontrol.value = 1;
+    } else if (MediaQuery.disableAnimationsOf(context)) {
       _kontrol.value = 1;
       _bekleme = Timer(const Duration(milliseconds: 1800), _gec);
     } else {
@@ -45,11 +51,10 @@ class _AcilisEkraniState extends State<AcilisEkrani> with SingleTickerProviderSt
     if (_gecildi || !mounted) return;
     _gecildi = true;
     _bekleme?.cancel();
-    final secili = UygulamaKapsami.oku(context).kitap != null;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 400),
-        pageBuilder: (_, _, _) => secili ? const AnaKabuk() : const RolSecimEkrani(),
+        pageBuilder: (_, _, _) => const AnaKabuk(),
         transitionsBuilder: (_, a, _, c) => FadeTransition(opacity: a, child: c),
       ),
     );
@@ -63,14 +68,15 @@ class _AcilisEkraniState extends State<AcilisEkrani> with SingleTickerProviderSt
     final t = Theme.of(context);
     final koyu = t.brightness == Brightness.dark;
     final kisa = MediaQuery.sizeOf(context).shortestSide;
+    final ilk = _ilkAcilis ?? false;
     return Scaffold(
       backgroundColor: koyu ? const Color(0xFF14201F) : const Color(0xFFF7F4EE),
       body: Semantics(
-        button: true,
-        label: '$uygulamaAdi. $okulAdi. Devam etmek için dokunun.',
+        button: !ilk,
+        label: ilk ? null : '$uygulamaAdi. $okulAdi. Devam etmek için dokunun.',
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: _gec,
+          onTap: ilk ? null : _gec,
           child: SafeArea(
             child: AnimatedBuilder(
               animation: _kontrol,
@@ -110,8 +116,10 @@ class _AcilisEkraniState extends State<AcilisEkrani> with SingleTickerProviderSt
                           ),
                         ),
                         SizedBox(height: kisa * .08),
-                        BlokKulesi(boyut: (kisa * .42).clamp(130, 220), ilerleme: _aralik(.2, .75)),
-                        const SizedBox(height: 12),
+                        if (!ilk) ...[
+                          BlokKulesi(boyut: (kisa * .42).clamp(130, 220), ilerleme: _aralik(.2, .75)),
+                          const SizedBox(height: 12),
+                        ],
                         Opacity(
                           opacity: baslik,
                           child: Text(
@@ -123,7 +131,34 @@ class _AcilisEkraniState extends State<AcilisEkrani> with SingleTickerProviderSt
                             ),
                           ),
                         ),
-                        SizedBox(height: kisa * .08),
+                        if (ilk) ...[
+                          const SizedBox(height: 16),
+                          Text(
+                            'Size uygun oyunları gösterebilmemiz için seçin.',
+                            textAlign: TextAlign.center,
+                            style: t.textTheme.bodyLarge,
+                          ),
+                          const SizedBox(height: 16),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 560),
+                            child: Column(
+                              children: [
+                                for (final k in Kitap.values) ...[
+                                  SecimKarti(
+                                    kitap: k,
+                                    secili: false,
+                                    onTap: () async {
+                                      await UygulamaKapsami.oku(context).kitapSec(k);
+                                      _gec();
+                                    },
+                                  ),
+                                  const SizedBox(height: 12),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
+                        SizedBox(height: kisa * (ilk ? .04 : .08)),
                         Opacity(
                           opacity: alt,
                           child: Image.asset(
